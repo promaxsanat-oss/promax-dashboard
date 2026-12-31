@@ -478,6 +478,7 @@ function renderGlobalSearch() {
         <div style="flex:1;min-width:140px;">
           <div class="nm">${esc(p.name) || 'Без названия'}${p.condition === 'used' ? ' <span class="badge b-amber" style="font-size:10px;">♻️ Б/У</span>' : ''}</div>
           ${details ? '<div class="sub2">' + esc(details) + '</div>' : ''}
+          ${buyNote(p)}
         </div>
         <span class="badge ${qty > 0 ? 'b-green' : 'b-red'}">${qty > 0 ? 'В НАЛИЧИИ: ' + qty + ' шт. • ' + fmt(p.salePrice) + ' сум' : 'ПРОДАН / НЕТ'}</span>
       </div>`;
@@ -752,6 +753,11 @@ function searchQuery() {
   return document.getElementById('storeSearch').value.trim().toLowerCase();
 }
 
+/* ---------- Приходная цена (только для SANAT) ---------- */
+const showBuy = () => currentUser === 'SANAT';
+const buyTotal = items => items.reduce((s, p) => s + (Number(p.purchasePrice) || 0) * (Number(p.quantity) || 0), 0);
+const buyNote = p => showBuy() ? '<div class="sub2">📥 Приход: ' + fmt(p.purchasePrice) + ' сум</div>' : '';
+
 /* ---------- Остатки ---------- */
 function renderStoreStock() {
   const q = searchQuery().replace(/'/g, "''");
@@ -776,13 +782,16 @@ function renderStoreStock() {
   const orderedCats = [...catOrder.filter(c => groups[c]), ...Object.keys(groups).filter(c => !catOrder.includes(c))];
 
   let html = '';
+  if (showBuy()) {
+    html += `<div class="card"><div class="card-head"><span>📥 Всего приход</span><span class="badge b-amber">${fmt(buyTotal(list))} сум</span></div></div>`;
+  }
   for (const cat of orderedCats) {
     const items = groups[cat];
     const catTotal = items.reduce((s, p) => s + (Number(p.salePrice) || 0) * (Number(p.quantity) || 0), 0);
     const catQty = items.reduce((s, p) => s + (Number(p.quantity) || 0), 0);
     html += `<div class="card">
       <div class="card-head"><span>${categoryNames[cat] || esc(cat)}</span>
-      <span class="badge b-violet">${items.length} поз. • ${catQty} шт. • ${fmt(catTotal)} сум</span></div>`;
+      <span class="badge b-violet">${items.length} поз. • ${catQty} шт. • ${fmt(catTotal)} сум${showBuy() ? ' • приход ' + fmt(buyTotal(items)) : ''}</span></div>`;
     for (const p of items) {
       const phoneInfo = p.category === 'phone' ? [p.capacity, p.ram, p.batteryHealth, p.imei].filter(Boolean).join(' • ') : '';
       const condBadge = p.condition === 'used' ? ' <span class="badge b-amber" style="font-size:10px;">♻️ Б/У</span>' : '';
@@ -790,6 +799,7 @@ function renderStoreStock() {
         <div style="flex:1;min-width:140px;">
           <div class="nm">${esc(p.name) || 'Без названия'}${condBadge}</div>
           ${phoneInfo ? '<div class="sub2">' + esc(phoneInfo) + '</div>' : ''}
+          ${buyNote(p)}
         </div>
         <span class="badge b-green">${Number(p.quantity) || 0} шт. × ${fmt(p.salePrice)} сум</span>
       </div>`;
@@ -1575,7 +1585,7 @@ function renderLaptopOnlyHome() {
   if (stockRows.length === 0) html += '<div class="empty">Ноутбуков на складе пока нет</div>';
   for (const { store, p } of stockRows) {
     html += `<div class="row">
-      <span class="nm">💻 ${esc(p.name)}<div class="meta">🏪 ${esc(store)}${p.ram ? ' • ' + esc(p.ram) : ''}${p.capacity ? ' • ' + esc(p.capacity) : ''}${p.condition === 'used' ? ' • ♻️ Б/У' : ' • ✨ Новый'}</div></span>
+      <span class="nm">💻 ${esc(p.name)}<div class="meta">🏪 ${esc(store)}${p.ram ? ' • ' + esc(p.ram) : ''}${p.capacity ? ' • ' + esc(p.capacity) : ''}${p.condition === 'used' ? ' • ♻️ Б/У' : ' • ✨ Новый'}</div>${buyNote(p)}</span>
       <span class="badge b-green">${p.quantity} шт • ${fmt(p.salePrice)} сум</span>
     </div>`;
   }
