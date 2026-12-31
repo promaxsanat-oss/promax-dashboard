@@ -451,7 +451,7 @@ async function doLogin() {
     document.getElementById('login').classList.add('hidden');
     document.getElementById('home').classList.remove('hidden');
     // Единый поиск по всем магазинам — только админу
-    document.getElementById('adminSearchBox').classList.toggle('hidden', u !== 'SANAT');
+    document.getElementById('adminSearchBox').classList.toggle('hidden', u === 'SHOXRUX');
     await autoLoadAll(false);
     startAutoRefresh();
   } else {
@@ -478,10 +478,13 @@ function renderGlobalSearch() {
       "ORDER BY CASE WHEN LOWER(imei) = '" + qs + "' OR LOWER(barcode) = '" + qs + "' THEN 0 " +
       "WHEN quantity > 0 THEN 1 ELSE 2 END, name LIMIT 50");
     // История продаж по IMEI/штрихкоду — сохраняется навсегда, даже для проданных
+    // IMEI из самой продажи: история не пропадает, если товар удалён
+    const own = execToObjects(info.db, 'PRAGMA table_info(sales)').some(c => c.name === 'imei') ? 's.imei' : 'NULL';
     const history = execToObjects(info.db,
-      "SELECT s.productName, s.total, s.quantity, s.date, s.sellerName, s.comment, p.imei, p.barcode FROM sales s " +
-      "JOIN products p ON p.id = s.productId " +
-      "WHERE s.type = 'sale' AND (LOWER(p.imei) LIKE '%" + qs + "%' OR LOWER(p.barcode) LIKE '%" + qs + "%') " +
+      "SELECT s.productName, s.total, s.quantity, s.date, s.sellerName, s.comment, " +
+      "COALESCE(" + own + ", p.imei) AS imei, p.barcode FROM sales s " +
+      "LEFT JOIN products p ON p.id = s.productId " +
+      "WHERE s.type = 'sale' AND (LOWER(" + own + ") LIKE '%" + qs + "%' OR LOWER(p.imei) LIKE '%" + qs + "%' OR LOWER(p.barcode) LIKE '%" + qs + "%') " +
       "ORDER BY s.date DESC LIMIT 20");
 
     if (rows.length === 0 && history.length === 0) continue;
@@ -940,10 +943,13 @@ function searchQuery() {
 
 /* ---------- Приходная цена (только для SANAT) ---------- */
 const showBuy = () => currentUser === 'SANAT';
-let usdRate = 12650;
-fetch('https://open.er-api.com/v6/latest/USD')
-  .then(r => r.json()).then(d => { if (d.rates && d.rates.UZS > 0) usdRate = d.rates.UZS; })
+// Курс ЦБ Узбекистана, тот же, что вверху bank.uz/currency
+let usdRate = 12300;
+const loadRate = () => fetch('https://cbu.uz/ru/arkhiv-kursov-valyut/json/USD/')
+  .then(r => r.json()).then(d => { if (Number(d[0].Rate) > 0) usdRate = Number(d[0].Rate); })
   .catch(() => {});
+loadRate();
+setInterval(loadRate, 3600000);
 const usd = v => '$' + fmt(Math.round((Number(v) || 0) / usdRate));
 const saleTotal = items => items.reduce((s, p) => s + (Number(p.salePrice) || 0) * (Number(p.quantity) || 0), 0);
 const buyTotal = items => items.reduce((s, p) => s + (Number(p.purchasePrice) || 0) * (Number(p.quantity) || 0), 0);
