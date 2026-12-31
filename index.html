@@ -8,220 +8,161 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
 :root {
-  --bg: #0b1020;
-  --card: rgba(255,255,255,0.045);
-  --card-border: rgba(255,255,255,0.09);
-  --text: #e7eaf3;
-  --muted: #8b93a9;
-  --accent: #8b5cf6;
-  --accent2: #3b82f6;
-  --green: #22c55e;
-  --red: #ef4444;
-  --amber: #f59e0b;
-  --radius: 18px;
+  --bg: #0a0b0f;
+  --card: #13151b;
+  --card-2: #191c24;
+  --card-border: #242833;
+  --text: #eef0f4;
+  --muted: #8a91a3;
+  --accent: #6d7cff;
+  --accent2: #38bdf8;
+  --green: #34d399;
+  --red: #f87171;
+  --amber: #fbbf24;
+  --radius: 16px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: var(--text);
-  min-height: 100dvh;
-  padding: 16px;
-  background:
-    radial-gradient(900px 500px at 85% -10%, rgba(139,92,246,0.22), transparent 60%),
-    radial-gradient(800px 500px at -10% 110%, rgba(59,130,246,0.16), transparent 60%),
-    var(--bg);
-  -webkit-tap-highlight-color: transparent;
+  font-family: 'Segoe UI Variable Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text); min-height: 100dvh; padding: 20px 16px 40px; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  background: radial-gradient(900px 420px at 50% -200px, rgba(109,124,255,0.16), transparent 70%), var(--bg);
+  background-attachment: fixed; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
 }
 .hidden { display: none !important; }
+button, input { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---------- Header ---------- */
-.app-header { text-align: center; margin: 8px 0 20px; }
-.app-header .logo {
-  font-size: 26px; font-weight: 800; letter-spacing: 0.5px;
-  background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.app-header .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.app-header { max-width: 900px; margin: 0 auto 24px; display: flex; align-items: center; gap: 12px; }
+.app-header .mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+.app-header .logo { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.2; }
+.app-header .sub { color: var(--muted); font-size: 12px; }
 
-/* ---------- Login ---------- */
-.login-wrap { display: flex; align-items: center; justify-content: center; min-height: 70dvh; }
-.login-box {
-  width: 100%; max-width: 340px; padding: 28px 24px;
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 24px; backdrop-filter: blur(14px);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-  animation: pop .35s ease;
-}
-.login-box .avatar {
-  width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 20px;
-  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
-  display: flex; align-items: center; justify-content: center; font-size: 30px;
-  box-shadow: 0 10px 30px rgba(139,92,246,0.45);
-}
-.login-box h2 { text-align: center; font-size: 18px; margin-bottom: 18px; }
-.field { position: relative; margin-bottom: 12px; }
-.field input {
-  width: 100%; padding: 13px 14px 13px 42px; font-size: 16px; color: var(--text);
-  background: rgba(0,0,0,0.25); border: 1px solid var(--card-border);
-  border-radius: 14px; outline: none; transition: border .15s, box-shadow .15s;
-  -webkit-appearance: none;
-}
-.field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139,92,246,0.25); }
-.field .ic { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: .7; }
-.btn {
-  width: 100%; padding: 13px; border: none; border-radius: 14px; cursor: pointer;
-  font-size: 16px; font-weight: 700; color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #6366f1);
-  box-shadow: 0 10px 24px rgba(139,92,246,0.35);
-  transition: transform .12s, box-shadow .12s, filter .12s;
-}
-.btn:hover { filter: brightness(1.08); }
+.login-wrap { display: flex; align-items: center; justify-content: center; min-height: 68dvh; }
+.login-box { width: 100%; max-width: 360px; padding: 32px 28px; background: var(--card);
+  border: 1px solid var(--card-border); border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,0.45); animation: pop .3s ease; }
+.login-box h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 4px; }
+.login-box .hint { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.field input { width: 100%; padding: 12px 14px; font-size: 16px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--card-border); border-radius: 12px; outline: none; transition: border-color .15s, box-shadow .15s; -webkit-appearance: none; }
+.field input:focus, .search-box:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(109,124,255,0.22); }
+.btn { width: 100%; margin-top: 6px; padding: 13px; border: none; border-radius: 12px; cursor: pointer;
+  font-size: 15px; font-weight: 600; color: #fff; background: #5563ee; transition: background .15s, transform .1s; }
+.btn:hover { background: var(--accent); }
 .btn:active { transform: scale(0.98); }
 .login-err { color: #fca5a5; font-size: 13px; text-align: center; min-height: 18px; margin-top: 10px; }
 
-/* ---------- Home ---------- */
-.net-summary {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-  max-width: 900px; margin: 0 auto 16px;
-}
-.net-card {
-  background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
-  padding: 14px 10px; text-align: center; backdrop-filter: blur(10px);
-}
-.net-card .v { font-size: 17px; font-weight: 800; }
-.net-card .l { font-size: 11px; color: var(--muted); margin-top: 3px; }
-.store-grid { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 900px; margin: 0 auto; }
+.net-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 900px; margin: 0 auto 14px; }
+.net-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.net-card .v { font-size: clamp(15px, 3.6vw, 24px); font-weight: 700; letter-spacing: -0.5px; overflow-wrap: anywhere; }
+.net-card .l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.store-grid { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 900px; margin: 0 auto; }
 @media(min-width: 640px) { .store-grid { grid-template-columns: repeat(3, 1fr); } }
-.store-card {
-  position: relative; overflow: hidden; cursor: pointer; text-align: left;
-  border-radius: 22px; padding: 20px 18px; color: #fff; border: 1px solid rgba(255,255,255,0.14);
-  transition: transform .18s, box-shadow .18s;
-  animation: pop .35s ease backwards;
-}
-.store-card:nth-child(1) { background: linear-gradient(140deg, #6d28d9, #4f46e5); }
-.store-card:nth-child(2) { background: linear-gradient(140deg, #0369a1, #2563eb); }
-.store-card:nth-child(3) { background: linear-gradient(140deg, #0f766e, #059669); }
-.store-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0,0,0,0.45); }
-.store-card::after {
-  content: ''; position: absolute; right: -40px; top: -40px; width: 130px; height: 130px;
-  border-radius: 50%; background: rgba(255,255,255,0.12);
-}
-.store-card .sname { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-.store-card .sstats { font-size: 13px; opacity: .92; margin-top: 10px; line-height: 1.65; }
-.store-card .sfresh { font-size: 11px; opacity: .75; margin-top: 6px; }
-.store-card .upload-btn {
-  display: inline-block; margin-top: 12px; padding: 7px 14px; font-size: 12px; cursor: pointer;
-  background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28); border-radius: 10px;
-}
+.store-card { --tone: #6d7cff; position: relative; overflow: hidden; cursor: pointer; text-align: left; color: var(--text);
+  border-radius: var(--radius); padding: 20px 18px 18px; background: var(--card); border: 1px solid var(--card-border);
+  transition: transform .18s, border-color .18s, box-shadow .18s; animation: pop .35s ease backwards; }
+.store-card:nth-child(2) { --tone: #38bdf8; }
+.store-card:nth-child(3) { --tone: #34d399; }
+.store-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tone); }
+.store-card:hover { transform: translateY(-3px); border-color: var(--tone); box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
+.store-card .sname { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.store-card .sstats { font-size: 13px; color: #c3c8d4; margin-top: 12px; line-height: 1.8; }
+.store-card .sfresh { font-size: 11px; color: var(--muted); margin-top: 8px; }
+.store-card .upload-btn { display: inline-block; margin-top: 14px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+  background: var(--card-2); border: 1px solid var(--card-border); border-radius: 10px; }
+.store-card .upload-btn:hover { border-color: var(--tone); }
 .store-card input[type="file"] { display: none; }
-#homeStatus { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; min-height: 18px; }
+#homeStatus { text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 14px; min-height: 18px; }
 
-/* ---------- Store page ---------- */
 .page { max-width: 900px; margin: 0 auto; }
-.topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-.back-btn {
-  background: var(--card); border: 1px solid var(--card-border); color: var(--text);
-  padding: 9px 14px; border-radius: 12px; cursor: pointer; font-size: 14px;
-}
+.topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.back-btn { background: var(--card); border: 1px solid var(--card-border); color: var(--text);
+  padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600; }
 .back-btn:hover { border-color: var(--accent); }
-.store-title { font-size: 20px; font-weight: 800; flex: 1; }
-.sync-pill { font-size: 11px; color: var(--muted); background: var(--card); border: 1px solid var(--card-border); padding: 6px 10px; border-radius: 999px; }
+.store-title { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; flex: 1; }
+.sync-pill { font-size: 11px; color: var(--muted); border: 1px solid var(--card-border); padding: 6px 10px; border-radius: 999px; }
+.sync-pill:empty { display: none; }
 
-.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; margin-bottom: 16px; padding: 4px; scrollbar-width: none;
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab {
-  flex: 0 0 auto; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
-  color: var(--muted); background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 999px; white-space: nowrap; transition: all .15s;
-}
-.tab.active { color: #fff; background: linear-gradient(135deg, #8b5cf6, #6366f1); border-color: transparent; box-shadow: 0 6px 16px rgba(139,92,246,0.35); }
+.tab { flex: 1 0 auto; text-align: center; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  color: var(--muted); border-radius: 10px; white-space: nowrap; transition: background .15s, color .15s; }
+.tab:hover { color: var(--text); }
+.tab.active { color: #fff; background: #5563ee; }
 
 .controls { display: flex; gap: 10px; margin-bottom: 14px; }
-.search-box {
-  flex: 1; padding: 12px 14px; font-size: 15px; color: var(--text);
-  background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; outline: none;
-  -webkit-appearance: none;
-}
-.search-box:focus { border-color: var(--accent); }
-.icon-btn {
-  padding: 0 16px; border-radius: 14px; border: 1px solid var(--card-border);
-  background: var(--card); color: var(--text); font-size: 17px; cursor: pointer;
-}
-.icon-btn:active { transform: scale(0.95); }
+.search-box { flex: 1; width: 100%; min-width: 0; padding: 12px 16px; font-size: 15px; color: var(--text); background: var(--card);
+  border: 1px solid var(--card-border); border-radius: 12px; outline: none; -webkit-appearance: none; }
+.icon-btn { padding: 0 16px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card);
+  color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .15s; }
+.icon-btn:hover { border-color: var(--accent); }
+.icon-btn:active { transform: scale(0.97); }
+.icon-btn[style*="7c3aed"] { background: #5563ee !important; border-color: transparent; }
 
-/* ---------- Lists ---------- */
-.card {
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: var(--radius); overflow: hidden; margin-bottom: 12px;
-  backdrop-filter: blur(10px);
-}
-.card-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 12px 16px; font-weight: 700; font-size: 14px;
-  border-bottom: 1px solid var(--card-border); background: rgba(255,255,255,0.03);
-}
-.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap; }
+.card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 14px 16px; font-weight: 700; font-size: 14px; border-bottom: 1px solid var(--card-border); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 16px;
+  border-bottom: 1px solid var(--card-border); flex-wrap: wrap; transition: background .12s; }
+.row:hover { background: var(--card-2); }
 .row:last-child { border-bottom: none; }
 .row .nm { font-size: 14px; font-weight: 600; }
-.row .sub2 { font-size: 11px; color: var(--muted); margin-top: 3px; }
-.badge { padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; white-space: nowrap; }
-.b-green { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
-.b-red { background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
-.b-amber { background: rgba(245,158,11,0.14); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
-.b-blue { background: rgba(59,130,246,0.14); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
-.b-violet { background: rgba(139,92,246,0.16); color: #a78bfa; border: 1px solid rgba(139,92,246,0.4); }
+.row .sub2 { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.badge { padding: 4px 10px; border-radius: 8px; font-weight: 600; font-size: 12px; white-space: nowrap; }
+.b-green { background: rgba(52,211,153,0.12); color: var(--green); }
+.b-red { background: rgba(248,113,113,0.12); color: var(--red); }
+.b-amber { background: rgba(251,191,36,0.12); color: var(--amber); }
+.b-blue { background: rgba(56,189,248,0.12); color: var(--accent2); }
+.b-violet { background: rgba(109,124,255,0.15); color: #a5b0ff; }
 .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
-.comment { margin-top: 7px; padding: 7px 11px; font-size: 12px; border-radius: 10px; color: #c4b5fd; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.28); }
+.comment { margin-top: 8px; padding: 7px 11px; font-size: 12px; border-radius: 8px; color: #c3c8d4;
+  background: var(--card-2); border-left: 2px solid var(--accent); }
+.total-banner { text-align: center; padding: 16px; margin-bottom: 12px; border-radius: var(--radius); font-weight: 700; font-size: 16px; }
 
-.total-banner {
-  text-align: center; padding: 14px; margin-bottom: 12px; border-radius: var(--radius);
-  font-weight: 800; font-size: 16px;
-}
+.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.report-card { padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--card-border); }
+.report-card .icon { font-size: 18px; margin-bottom: 8px; }
+.report-card .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.report-card .value { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+.chart-box { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+.chart-box .ct { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.net-profit { text-align: center; padding: 22px; border-radius: var(--radius); margin: 14px 0; }
 
-/* ---------- Report ---------- */
-.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-.report-card { padding: 18px 12px; border-radius: var(--radius); text-align: center; background: var(--card); border: 1px solid var(--card-border); }
-.report-card .icon { font-size: 24px; margin-bottom: 6px; }
-.report-card .label { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-.report-card .value { font-size: 17px; font-weight: 800; }
-.chart-box { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; }
-.chart-box .ct { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
-.net-profit { text-align: center; padding: 20px; border-radius: var(--radius); margin: 14px 0; }
-
-/* ---------- States ---------- */
 .empty, .error-box { text-align: center; padding: 40px 20px; color: var(--muted); }
-.error-box { color: #f87171; }
+.error-box { color: var(--red); }
 .skeleton { padding: 14px 0; }
-.sk { height: 54px; border-radius: 14px; margin-bottom: 10px; background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 75%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
+.sk { height: 54px; border-radius: 12px; margin-bottom: 10px; background: linear-gradient(90deg, var(--card) 25%, var(--card-2) 50%, var(--card) 75%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
-@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } }
 .updated { text-align: center; font-size: 11px; color: var(--muted); margin: 14px 0 4px; }
-
-.toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px);
-  background: #1c2438; border: 1px solid var(--card-border); color: var(--text);
-  padding: 12px 20px; border-radius: 14px; font-size: 14px; z-index: 99;
-  opacity: 0; transition: all .3s ease; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
-  max-width: 90vw; text-align: center;
-}
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(80px); background: var(--card-2);
+  border: 1px solid var(--card-border); color: var(--text); padding: 12px 20px; border-radius: 12px; font-size: 14px; z-index: 99;
+  opacity: 0; transition: all .3s ease; box-shadow: 0 12px 30px rgba(0,0,0,0.5); max-width: 90vw; text-align: center; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 420px) { .net-card { padding: 12px 10px; } .store-title { font-size: 17px; white-space: nowrap; } .sync-pill { order: 3; } .net-card .l { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
 <div class="app-header">
-  <div class="logo">📱 PRO MAX</div>
-  <div class="sub">Панель управления сетью магазинов</div>
+  <div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+  <div><div class="logo">PRO MAX</div>
+  <div class="sub">Панель управления сетью магазинов</div></div>
 </div>
 
 <!-- LOGIN -->
 <div id="login" class="login-wrap">
   <div class="login-box">
-    <div class="avatar">🔐</div>
     <h2>Вход в систему</h2>
-    <div class="field"><span class="ic">👤</span><input type="text" id="username" placeholder="Логин" autocomplete="username"></div>
-    <div class="field"><span class="ic">🔑</span><input type="password" id="password" placeholder="Пароль" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="hint">Введите логин и пароль</div>
+    <div class="field"><label for="username">Логин</label><input type="text" id="username" autocomplete="username"></div>
+    <div class="field"><label for="password">Пароль</label><input type="password" id="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
     <button class="btn" onclick="doLogin()">Войти</button>
     <div class="login-err" id="loginErr"></div>
   </div>
@@ -236,6 +177,8 @@ body {
     <input type="text" class="search-box" id="globalSearch" placeholder="🔍 Поиск по всем магазинам: название, IMEI, серийник, штрихкод..." oninput="renderGlobalSearch()">
     <div id="globalResults" style="margin-top:12px;"></div>
   </div>
+  <!-- Касса и 10% — только для админа, только просмотр -->
+  <div id="settlementBox" style="max-width:900px;margin:0 auto 16px;"></div>
   <div class="store-grid" id="storeGrid"></div>
   <!-- Аналитика для админа: выручка по дням, ходовые и залежавшиеся товары -->
   <div id="adminAnalytics" style="max-width:900px;margin:16px auto 0;"></div>
@@ -249,15 +192,15 @@ body {
     <div class="sync-pill" id="syncPill"></div>
   </div>
   <div class="tabs">
-    <div class="tab active" onclick="showStoreTab('stock')" id="tab-stock">📦 Остатки</div>
-    <div class="tab" onclick="showStoreTab('sales')" id="tab-sales">💰 Продажи</div>
-    <div class="tab" onclick="showStoreTab('cash')" id="tab-cash">💵 Касса</div>
-    <div class="tab" onclick="showStoreTab('debts')" id="tab-debts">💳 Долги</div>
-    <div class="tab" onclick="showStoreTab('expenses')" id="tab-expenses">💸 Расходы</div>
-    <div class="tab" onclick="showStoreTab('barters')" id="tab-barters">🔄 Бартеры</div>
-    <div class="tab" onclick="showStoreTab('reminders')" id="tab-reminders">🔔 Напоминания</div>
-    <div class="tab" onclick="showStoreTab('report')" id="tab-report">📊 Отчёт</div>
-    <div class="tab" onclick="showStoreTab('sellers')" id="tab-sellers">🏆 Продавцы</div>
+    <div class="tab active" onclick="showStoreTab('stock')" id="tab-stock">Остатки</div>
+    <div class="tab" onclick="showStoreTab('sales')" id="tab-sales">Продажи</div>
+    <div class="tab" onclick="showStoreTab('cash')" id="tab-cash">Касса</div>
+    <div class="tab" onclick="showStoreTab('debts')" id="tab-debts">Долги</div>
+    <div class="tab" onclick="showStoreTab('expenses')" id="tab-expenses">Расходы</div>
+    <div class="tab" onclick="showStoreTab('barters')" id="tab-barters">Бартеры</div>
+    <div class="tab" onclick="showStoreTab('reminders')" id="tab-reminders">Напоминания</div>
+    <div class="tab" onclick="showStoreTab('report')" id="tab-report">Отчёт</div>
+    <div class="tab" onclick="showStoreTab('sellers')" id="tab-sellers">Продавцы</div>
   </div>
   <div class="controls">
     <input type="text" class="search-box" id="storeSearch" placeholder="Поиск..." oninput="renderStoreData()">
@@ -284,9 +227,9 @@ const storeFiles = { promax_1: 'phone_1.db', promax_2: 'phone_2.db', promax_mark
 const userHashes = {
   'SANAT':    '8e71b24534e9f3fb3a71263359fed2b7ffb008265e0d34383e319f1b6f5c08f2',
   'SAMIR':    '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab',
-  'JAHONGIR': '5313e5bf17148de844ff74be3663d47c6e361ca469b30a36337701233c89a15e',
   'SHOXRUX':  '8f0f97e140e126a4404a09eb1e14a53b7c742701c4290a5d1702d14daec22ee8',
-  'BEXRUZ':   '6ae9e4d22c4670b9140fc378214b3274fb3f64d16058717f974515000680b24c'
+  'BEXRUZ':   '6ae9e4d22c4670b9140fc378214b3274fb3f64d16058717f974515000680b24c',
+  'ASILBEK':  '8e1f192fe25ad49be764c3f55c68beb32f7aa66f85344e026b76cfaaa1d3d88a'
 };
 
 const AUTO_REFRESH_MS = 120000; // 2 минуты — как у службы синхронизации
@@ -300,7 +243,9 @@ let refreshTimer = null;
 let chartInstance = null;
 let reportOffset = 0;   // 0 = текущий месяц, -1 = прошлый и т.д.
 let sellerMonthOffset = 0; // месяц для рейтинга продавцов
-const SELLER_BONUS_PCT = 5; // % от прибыли продавцу за месяц
+const SELLER_BONUS_PCT = 10; // % от прибыли продавцу за месяц
+// Правило то же, что в программе (SettlementService)
+const BONUS_SELLERS = ['ASILBEK', 'BEXRUZ', 'JAHONGIR', 'SAMIR'];
 
 /* ================== Утилиты ================== */
 const fmt = n => Math.round(Number(n) || 0).toLocaleString('ru-RU');
@@ -370,6 +315,78 @@ function scalar(db, sql) {
   } catch (e) { return 0; }
 }
 
+// Бонус: только телефоны и ноутбуки, только доля нал + Click,
+// возвраты вычитаются в день возврата. Возвращает { ПРОДАВЕЦ: сумма }.
+function sellerBonuses(db, start, end) {
+  const cols = execToObjects(db, 'PRAGMA table_info(sales)').map(c => c.name);
+  // Старые базы без способа оплаты бонуса не дают, как и в программе
+  const amount = n => cols.includes(n) ? `COALESCE(s.${n},0)` : '0';
+  const paid = `(${amount('cashAmount')} + ${amount('clickAmount')})`;
+  const category = cols.includes('category') ? "COALESCE(NULLIF(s.category,''), p.category)" : 'p.category';
+  const select = k =>
+    `SELECT UPPER(TRIM(COALESCE(s.sellerName,''))) AS seller,
+       SUM(CASE WHEN s.profit > 0 AND s.total > 0 AND ${category} IN ('phone','laptop')
+         THEN ${k} * s.profit * ${paid} / s.total * ${SELLER_BONUS_PCT} / 100 ELSE 0 END) AS bonus`;
+  const rows = [
+    ...execToObjects(db, `${select('1.0')} FROM sales s LEFT JOIN products p ON p.id = s.productId
+      WHERE s.type = 'sale' AND s.id > 0 AND s.date >= ? AND s.date < ? GROUP BY 1`, [start, end]),
+    ...execToObjects(db, `${select('(-1.0 * r.quantity / s.quantity)')} FROM returns r
+      JOIN sales s ON s.id = r.saleId LEFT JOIN products p ON p.id = s.productId
+      WHERE s.type = 'sale' AND s.quantity > 0 AND r.date >= ? AND r.date < ? GROUP BY 1`, [start, end])
+  ];
+  const result = {};
+  for (const r of rows) {
+    if (BONUS_SELLERS.includes(r.seller)) result[r.seller] = (result[r.seller] || 0) + (Number(r.bonus) || 0);
+  }
+  return result;
+}
+const bonusOf = (bonuses, name) => bonuses[String(name || '').trim().toUpperCase()] || 0;
+
+// Возвраты вычитаются как в программе: в память добавляется строка с минусом
+// датой возврата. Сам файл базы не меняется.
+function applyReturns(db) {
+  const cols = execToObjects(db, 'PRAGMA table_info(sales)').map(c => c.name);
+  if (!cols.length || !execToObjects(db, 'PRAGMA table_info(returns)').length) return;
+  const share = '(-1.0 * r.quantity / s.quantity)';
+  const add = {
+    productId: 's.productId', productName: "'↩ Возврат: ' || s.productName",
+    price: 's.price', purchasePrice: 's.purchasePrice', quantity: '-r.quantity',
+    total: '-r.total', profit: `${share} * s.profit`, date: 'r.date',
+    comment: 's.comment', sellerName: 's.sellerName', type: 's.type'
+  };
+  for (const c of ['cashAmount', 'clickAmount', 'creditAmount', 'creditInterest']) {
+    if (cols.includes(c)) add[c] = `${share} * s.${c}`;
+  }
+  for (const c of ['creditProvider', 'creditPercent', 'category']) {
+    if (cols.includes(c)) add[c] = `s.${c}`;
+  }
+  // Бонус считает возвраты сам, поэтому эти строки помечены id < 0
+  db.run(`INSERT INTO sales (id, ${Object.keys(add).join(', ')})
+    SELECT -r.id, ${Object.values(add).join(', ')}
+    FROM returns r JOIN sales s ON s.id = r.saleId
+    WHERE s.quantity > 0 AND s.id > 0`);
+}
+
+// Способ оплаты: из тех же полей, что в программе. У старых продаж без них,
+// как и раньше, по комментарию.
+function paymentOf(s) {
+  const cash = Number(s.cashAmount) || 0, transfer = Number(s.clickAmount) || 0;
+  const credit = Number(s.creditAmount) || 0;
+  if (cash || transfer || credit) {
+    const company = credit ? (s.creditProvider || 'Кредит') : null;
+    return {
+      cash, transfer, credit, company, markup: Number(s.creditInterest) || 0,
+      label: credit ? (cash || transfer ? 'СМЕШ + ' : 'КРЕДИТ: ') + company.toUpperCase()
+        : transfer ? (cash ? 'СМЕШ + ПЕРЕВОД' : 'ПЕРЕВОД') : 'НАЛИЧНЫЕ',
+      cls: credit ? 'b-amber' : transfer ? 'b-blue' : 'b-green'
+    };
+  }
+  const total = Number(s.total) || 0;
+  if (total >= 0) return classifyPayment(s.comment, total);
+  const p = classifyPayment(s.comment, -total);
+  return { ...p, cash: -p.cash, transfer: -p.transfer, credit: -p.credit, markup: -p.markup };
+}
+
 // Загрузка с обходом кэша (исправление устаревших данных)
 async function loadStoreDb(storeId) {
   await initDb();
@@ -379,6 +396,7 @@ async function loadStoreDb(storeId) {
   const buf = await resp.arrayBuffer();
   const old = storeDbs[storeId];
   storeDbs[storeId] = { db: new SQL.Database(new Uint8Array(buf)), filename, loadedAt: new Date() };
+  applyReturns(storeDbs[storeId].db);
   if (old) try { old.db.close(); } catch (e) {}
 }
 
@@ -410,6 +428,7 @@ async function handleFile(storeId, input) {
     const buf = await file.arrayBuffer();
     const old = storeDbs[storeId];
     storeDbs[storeId] = { db: new SQL.Database(new Uint8Array(buf)), filename: file.name, loadedAt: new Date() };
+    applyReturns(storeDbs[storeId].db);
     if (old) try { old.db.close(); } catch (e) {}
     toast('✅ ' + storeNames[storeId] + ' загружен');
     renderHome();
@@ -479,7 +498,7 @@ function renderGlobalSearch() {
           <div class="nm">${esc(p.name) || 'Без названия'}${p.condition === 'used' ? ' <span class="badge b-amber" style="font-size:10px;">♻️ Б/У</span>' : ''}</div>
           ${details ? '<div class="sub2">' + esc(details) + '</div>' : ''}
         </div>
-        ${priceBox(p, `<span class="badge ${qty > 0 ? 'b-green' : 'b-red'}">${qty > 0 ? 'В НАЛИЧИИ: ' + qty + ' шт. • ' + fmt(p.salePrice) + ' сум' : 'ПРОДАН / НЕТ'}</span>`)}
+        ${priceBox(p, `<span class="badge ${qty > 0 ? 'b-green' : 'b-red'}">${qty > 0 ? 'В НАЛИЧИИ: ' + qty + ' шт. • ' + fmt(p.salePrice) + ' сум • ' + usd(p.salePrice) : 'ПРОДАН / НЕТ'}</span>`)}
       </div>`;
     }
     if (history.length > 0) {
@@ -553,6 +572,7 @@ function renderHome() {
     }
   }
   grid.innerHTML = html;
+  renderSettlement();
 
   document.getElementById('netSummary').innerHTML = `
     <div class="net-card"><div class="v" style="color:#4ade80">${fmt(netVal)}</div><div class="l">сум — товар на складах</div></div>
@@ -560,6 +580,170 @@ function renderHome() {
     <div class="net-card"><div class="v" style="color:#a78bfa">${loaded}/3</div><div class="l">магазинов онлайн</div></div>`;
 
   renderAdminAnalytics();
+}
+
+/* ================== Касса и 10% (как в программе) ================== */
+// Ключи те же, что программа пишет в withdrawals.store
+const SETTLEMENT_STORES = { promax_1: '1. PROMAX-1', promax_2: '2. PROMAX-2', promax_markaz: '3. MARKAZ' };
+const CREDIT_PROVIDERS = ['Ishonch', 'Uzum', 'Alif'];
+const PERIODS = ['День', 'Неделя', 'Месяц', 'Накоплено'];
+let settlementOpen = false;
+let settlementPeriod = 3;
+let settlementDate = null; // 'YYYY-MM-DD', null = сегодня
+
+function emptySettlement() {
+  const zero = keys => Object.fromEntries(keys.map(k => [k, 0]));
+  return { cash: 0, click: 0, unsplit: 0, credit: zero(CREDIT_PROVIDERS), commission: zero(BONUS_SELLERS), sold: zero(BONUS_SELLERS) };
+}
+function addSettlement(a, b) {
+  a.cash += b.cash; a.click += b.click; a.unsplit += b.unsplit;
+  for (const key of ['credit', 'commission', 'sold']) {
+    for (const [k, v] of Object.entries(b[key])) a[key][k] = (a[key][k] || 0) + v;
+  }
+  return a;
+}
+const columnsOf = (db, table) => execToObjects(db, `PRAGMA table_info(${table})`).map(c => c.name);
+const rowsOf = (db, table) => columnsOf(db, table).length ? execToObjects(db, `SELECT * FROM ${table}`) : [];
+
+// Тот же запрос, что SettlementService в программе
+function loadSettlement(db, salesWhere, returnsWhere, args) {
+  const cols = columnsOf(db, 'sales');
+  const amount = n => cols.includes(n) ? `COALESCE(s.${n},0)` : '0';
+  const cash = amount('cashAmount'), click = amount('clickAmount'), credit = amount('creditAmount');
+  const provider = cols.includes('creditProvider') ? 's.creditProvider' : 'NULL';
+  const category = cols.includes('category') ? "COALESCE(NULLIF(s.category,''), p.category)" : 'p.category';
+  const bonusCats = `${category} IN ('phone','laptop')`;
+  const select = k => `SELECT UPPER(TRIM(COALESCE(s.sellerName,''))) AS seller, ${provider} AS provider,
+      SUM(${k} * ${cash}) AS cash, SUM(${k} * ${click}) AS click, SUM(${k} * ${credit}) AS credit,
+      SUM(CASE WHEN ${cash} + ${click} + ${credit} = 0 THEN ${k} * s.total ELSE 0 END) AS unsplit,
+      SUM(CASE WHEN ${bonusCats} THEN ${k} * s.total ELSE 0 END) AS sold,
+      SUM(CASE WHEN s.profit > 0 AND s.total > 0 AND ${bonusCats}
+        THEN ${k} * s.profit * (${cash} + ${click}) / s.total * ${SELLER_BONUS_PCT} / 100 ELSE 0 END) AS commission`;
+  // id > 0: строки возвратов из applyReturns здесь не нужны
+  const rows = [
+    ...execToObjects(db, `${select('1.0')} FROM sales s LEFT JOIN products p ON p.id = s.productId
+      WHERE s.type = 'sale' AND s.id > 0 AND ${salesWhere} GROUP BY 1, 2`, args[0]),
+    ...execToObjects(db, `${select('(-1.0 * r.quantity / s.quantity)')} FROM returns r
+      JOIN sales s ON s.id = r.saleId LEFT JOIN products p ON p.id = s.productId
+      WHERE s.type = 'sale' AND s.quantity > 0 AND ${returnsWhere} GROUP BY 1, 2`, args[1])
+  ];
+  const result = emptySettlement();
+  for (const r of rows) {
+    result.cash += Number(r.cash) || 0;
+    result.click += Number(r.click) || 0;
+    result.unsplit += Number(r.unsplit) || 0;
+    const sum = Number(r.credit) || 0;
+    if (sum) {
+      const name = r.provider || 'Кредит (не указан)';
+      result.credit[name] = (result.credit[name] || 0) + sum;
+    }
+    if (BONUS_SELLERS.includes(r.seller)) {
+      result.commission[r.seller] += Number(r.commission) || 0;
+      result.sold[r.seller] += Number(r.sold) || 0;
+    }
+  }
+  return result;
+}
+
+// День, неделя (с понедельника), месяц и накоплено после «Забрал»
+function settlementReport(date) {
+  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const at = (y, m, d) => localISO(new Date(y, m, d));
+  const y = day.getFullYear(), m = day.getMonth(), d = day.getDate();
+  const monday = d - (day.getDay() + 6) % 7;
+  const ranges = [[at(y, m, d), at(y, m, d + 1)], [at(y, m, monday), at(y, m, monday + 7)], [at(y, m, 1), at(y, m + 1, 1)]];
+  const report = { stores: [], missing: [], withdrawals: [], salaries: [] };
+  const opened = [];
+  for (const [storeId, key] of Object.entries(SETTLEMENT_STORES)) {
+    const info = storeDbs[storeId];
+    if (!info) { report.missing.push(key); continue; }
+    opened.push({ storeId, key, db: info.db });
+    report.withdrawals.push(...rowsOf(info.db, 'withdrawals'));
+    report.salaries.push(...rowsOf(info.db, 'salaries'));
+  }
+  report.withdrawals.sort((a, b) => String(b.takenAt).localeCompare(String(a.takenAt)));
+  for (const { storeId, key, db } of opened) {
+    const taken = report.withdrawals.filter(w => w.store === key);
+    const afterSale = Math.max(0, ...taken.map(w => Number(w.lastSaleId)));
+    const afterReturn = Math.max(0, ...taken.map(w => Number(w.lastReturnId)));
+    const periods = ranges.map(r => loadSettlement(db, 's.date >= ? AND s.date < ?', 'r.date >= ? AND r.date < ?', [r, r]));
+    periods.push(loadSettlement(db, 's.id > ?', 'r.id > ?', [[afterSale], [afterReturn]]));
+    const updated = scalar(db, 'SELECT MAX(updatedAt) FROM products');
+    report.stores.push({ storeId, key, periods, updated });
+  }
+  return report;
+}
+
+function salaryFor(report, seller, month) {
+  const key = r => `${r.month} ${r.updatedAt}`;
+  let best = null;
+  for (const r of report.salaries) {
+    if (r.seller !== seller || String(r.month) > month) continue;
+    if (!best || key(r) > key(best)) best = r;
+  }
+  return best ? Number(best.amount) || 0 : 0;
+}
+
+function toggleSettlement() { settlementOpen = !settlementOpen; renderSettlement(); }
+function setSettlementPeriod(i) { settlementPeriod = i; renderSettlement(); }
+function setSettlementDate(v) { settlementDate = v || null; renderSettlement(); }
+
+function renderSettlement() {
+  const box = document.getElementById('settlementBox');
+  if (currentUser !== 'SANAT') { box.innerHTML = ''; return; }
+  let html = `<button class="icon-btn" style="width:100%;padding:14px;margin-bottom:12px;" onclick="toggleSettlement()">💵 Касса и 10% ${settlementOpen ? '▲' : '▼'}</button>`;
+  if (!settlementOpen) { box.innerHTML = html; return; }
+
+  const date = settlementDate ? new Date(settlementDate + 'T12:00:00') : new Date();
+  const month = dayKey(date.toISOString()).slice(0, 7);
+  const report = settlementReport(date);
+  const total = report.stores.reduce((sum, st) => addSettlement(sum, st.periods[settlementPeriod]), emptySettlement());
+  const money = v => fmt(v) + ' сум';
+  const row = (label, value, color) => `<div class="row"><span class="nm">${label}</span><span style="font-weight:700;${color ? 'color:' + color : ''}">${money(value)}</span></div>`;
+  const card = (title, t) => {
+    const credit = Object.values(t.credit).reduce((a, v) => a + v, 0);
+    const bonus = Object.values(t.commission).reduce((a, v) => a + v, 0);
+    return `<div class="card"><div class="card-head"><span>${title}</span></div>`
+      + row('Нал + Click + перевод', t.cash + t.click, '#4ade80') + row('— из них наличные', t.cash) + row('— из них Click / перевод', t.click)
+      + Object.entries(t.credit).map(([k, v]) => row('Кредит ' + esc(k), v)).join('')
+      + row('Весь кредит', credit, '#fbbf24') + row('Итого', t.cash + t.click + credit, '#4ade80')
+      + (Math.abs(t.unsplit) >= 0.5 ? row('Без разбивки (не в итоге)', t.unsplit) : '')
+      + `<div class="meta" style="padding:8px 14px;">10% от прибыли (телефоны, ноутбуки; нал + Click + перевод, без кредита)</div>`
+      + Object.entries(t.commission).map(([k, v]) => row(k, v, '#60a5fa')).join('')
+      + row('Всего сотрудникам', bonus, '#60a5fa') + '</div>';
+  };
+
+  html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">'
+    + PERIODS.map((n, i) => `<button class="icon-btn" style="padding:8px 16px;${i === settlementPeriod ? 'background:#7c3aed;' : ''}" onclick="setSettlementPeriod(${i})">${n}</button>`).join('')
+    + (settlementPeriod < 3 ? `<input type="date" class="search-box" style="width:auto;" value="${dayKey(date.toISOString())}" onchange="setSettlementDate(this.value)">` : '')
+    + '</div>';
+  for (const key of report.missing) html += `<div class="error-box">${key}: база недоступна, в итог не вошла</div>`;
+  html += `<div class="meta" style="margin-bottom:8px;">Данные магазинов: ${report.stores.map(st => esc(st.key) + ' — ' + (st.updated ? fmtDate(st.updated) + ' ' + fmtTime(st.updated) : '—')).join('; ')}</div>`;
+  html += card('Все магазины', total);
+
+  html += '<div class="card"><div class="card-head"><span>Сотрудники</span></div>';
+  if (settlementPeriod !== 2) html += '<div class="meta" style="padding:4px 14px;">Зарплата и сумма к выплате — во вкладке «Месяц»</div>';
+  for (const seller of BONUS_SELLERS) {
+    html += `<div class="row"><span class="nm" style="font-weight:800;">${seller}</span></div>`
+      + row('Продал (телефоны, ноутбуки)', total.sold[seller])
+      + row('Прибыль (без кредита)', total.commission[seller] * 100 / SELLER_BONUS_PCT)
+      + row('Бонус 10%', total.commission[seller], '#60a5fa');
+    if (settlementPeriod === 2) {
+      const salary = salaryFor(report, seller, month);
+      html += row('Зарплата', salary) + row('К выплате', salary + total.commission[seller], '#4ade80');
+    }
+  }
+  html += '</div>';
+
+  for (const st of report.stores) html += card(esc(st.key), st.periods[settlementPeriod]);
+
+  if (settlementPeriod === 3 && report.withdrawals.length) {
+    html += '<div class="card"><div class="card-head"><span>История «Забрал»</span></div>'
+      + report.withdrawals.map(w => `<div class="row" style="display:block;">${fmtDate(w.takenAt)} ${fmtTime(w.takenAt)} &nbsp; ${esc(w.store)}: <b>${money(w.total)}</b>
+        <div class="meta">нал ${money(w.cash)}, Click / перевод ${money(w.click)}, Ishonch ${money(w.ishonch)}, Uzum ${money(w.uzum)}, Alif ${money(w.alif)}</div></div>`).join('')
+      + '</div>';
+  }
+  box.innerHTML = html;
 }
 
 /* ================== Аналитика для админа (по всем магазинам) ================== */
@@ -583,6 +767,7 @@ function renderAdminAnalytics() {
   const topMap = {};          // name -> {qty, total}
   const soldRecently = {};    // storeId -> Set(productId) за 60 дней
   const sellerMap = {};       // продавец -> {cnt, qty, rev, prof} за текущий месяц (все магазины)
+  const bonusMap = {};        // продавец -> бонус за текущий месяц (все магазины)
   const mStart = localISO(new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0));
   const mEnd = localISO(new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0));
 
@@ -594,6 +779,7 @@ function renderAdminAnalytics() {
       const d = dayMap[dayKey(s.date)];
       if (d) { d.total += Number(s.total) || 0; d.perStore[name] = (d.perStore[name] || 0) + (Number(s.total) || 0); }
     }
+    for (const [k, v] of Object.entries(sellerBonuses(info.db, mStart, mEnd))) bonusMap[k] = (bonusMap[k] || 0) + v;
     const top30 = execToObjects(info.db, "SELECT productName, SUM(quantity) q, SUM(total) t FROM sales WHERE type='sale' AND date >= ? GROUP BY productName", [ago(30)]);
     for (const r of top30) {
       const k = (r.productName || 'Товар').trim();
@@ -602,7 +788,7 @@ function renderAdminAnalytics() {
     }
     soldRecently[storeId] = new Set(execToObjects(info.db, "SELECT DISTINCT productId FROM sales WHERE date >= ?", [ago(60)]).map(r => r.productId));
     const sellersM = execToObjects(info.db,
-      "SELECT sellerName, COUNT(*) cnt, COALESCE(SUM(quantity),0) qty, COALESCE(SUM(total),0) rev, COALESCE(SUM(profit),0) prof " +
+      "SELECT sellerName, SUM(CASE WHEN total < 0 THEN 0 ELSE 1 END) cnt, COALESCE(SUM(quantity),0) qty, COALESCE(SUM(total),0) rev, COALESCE(SUM(profit),0) prof " +
       "FROM sales WHERE type='sale' AND date >= ? AND date < ? GROUP BY sellerName", [mStart, mEnd]);
     for (const r of sellersM) {
       const k = (r.sellerName || '—').trim().toUpperCase();
@@ -640,15 +826,15 @@ function renderAdminAnalytics() {
     html += '</div>';
   }
 
-  // --- Конкурс продавцов месяца (все магазины, бонус 5% от прибыли) ---
+  // --- Конкурс продавцов месяца (все магазины, бонус 10% от прибыли) ---
   const sellerRows = Object.entries(sellerMap).sort((a, b) => b[1].prof - a[1].prof);
   if (sellerRows.length > 0) {
     const medals = ['🥇', '🥈', '🥉'];
     const maxProf = Math.max(1, ...sellerRows.map(([, v]) => v.prof));
     const monthName = now.toLocaleString('ru-RU', { month: 'long' });
-    html += '<div class="card"><div class="card-head"><span>🏆 Конкурс продавцов — ' + esc(monthName) + '</span><span class="badge b-amber">5% от прибыли</span></div>';
+    html += '<div class="card"><div class="card-head"><span>🏆 Конкурс продавцов — ' + esc(monthName) + '</span><span class="badge b-amber">10% с телефонов и ноутбуков</span></div>';
     sellerRows.forEach(([nm, v], i) => {
-      const bonus = v.prof * SELLER_BONUS_PCT / 100;
+      const bonus = bonusOf(bonusMap, nm);
       const w = Math.round(v.prof / maxProf * 100);
       html += `<div class="row" style="display:block;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -754,8 +940,14 @@ function searchQuery() {
 
 /* ---------- Приходная цена (только для SANAT) ---------- */
 const showBuy = () => currentUser === 'SANAT';
+let usdRate = 12650;
+fetch('https://open.er-api.com/v6/latest/USD')
+  .then(r => r.json()).then(d => { if (d.rates && d.rates.UZS > 0) usdRate = d.rates.UZS; })
+  .catch(() => {});
+const usd = v => '$' + fmt(Math.round((Number(v) || 0) / usdRate));
+const saleTotal = items => items.reduce((s, p) => s + (Number(p.salePrice) || 0) * (Number(p.quantity) || 0), 0);
 const buyTotal = items => items.reduce((s, p) => s + (Number(p.purchasePrice) || 0) * (Number(p.quantity) || 0), 0);
-const buyBadge = p => showBuy() ? '<span class="badge b-amber">📥 Приход: ' + fmt(p.purchasePrice) + ' сум</span>' : '';
+const buyBadge = p => showBuy() ? '<span class="badge b-amber">📥 Приход: ' + fmt(p.purchasePrice) + ' сум • ' + usd(p.purchasePrice) + '</span>' : '';
 const priceBox = (p, sale) => '<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;">' + buyBadge(p) + sale + '</div>';
 
 /* ---------- Остатки ---------- */
@@ -783,7 +975,9 @@ function renderStoreStock() {
 
   let html = '';
   if (showBuy()) {
-    html += `<div class="card"><div class="card-head"><span>📥 Всего приход</span><span class="badge b-amber">${fmt(buyTotal(list))} сум</span></div></div>`;
+    html += `<div class="card"><div class="card-head"><span>📥 Всего приход</span><span class="badge b-amber">${fmt(buyTotal(list))} сум • ${usd(buyTotal(list))}</span></div>
+      <div class="card-head"><span>💰 Всего продажа</span><span class="badge b-green">${fmt(saleTotal(list))} сум • ${usd(saleTotal(list))}</span></div>
+      <div class="card-head"><span>💱 Курс</span><span class="badge b-blue">$1 = ${fmt(Math.round(usdRate))} сум</span></div></div>`;
   }
   for (const cat of orderedCats) {
     const items = groups[cat];
@@ -800,7 +994,7 @@ function renderStoreStock() {
           <div class="nm">${esc(p.name) || 'Без названия'}${condBadge}</div>
           ${phoneInfo ? '<div class="sub2">' + esc(phoneInfo) + '</div>' : ''}
         </div>
-        ${priceBox(p, `<span class="badge b-green">${Number(p.quantity) || 0} шт. × ${fmt(p.salePrice)} сум</span>`)}
+        ${priceBox(p, `<span class="badge b-green">${Number(p.quantity) || 0} шт. × ${fmt(p.salePrice)} сум • ${usd(p.salePrice)}</span>`)}
       </div>`;
     }
     html += '</div>';
@@ -839,14 +1033,14 @@ function renderStoreSales() {
       d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'short' });
     html += `<div class="card">
       <div class="card-head"><span>📅 ${dayLabel}</span>
-      <span class="badge b-blue">${fmt(g.total)} сум • ${g.sales.length} продаж</span></div>`;
+      <span class="badge b-blue">${fmt(g.total)} сум • ${g.sales.filter(x => !(x.total < 0)).length} продаж</span></div>`;
     for (const s of g.sales) {
       html += `<div class="row" style="display:block;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span class="nm">${esc(s.productName) || 'Товар'}</span>
           <span class="badge b-violet">${fmt(s.total)} сум</span>
         </div>
-        <div class="meta">${s.quantity || 1} шт. × ${fmt(s.price)} сум &nbsp;|&nbsp; 👤 ${esc(s.sellerName) || '—'} &nbsp;|&nbsp; 🕐 ${fmtTime(s.date)}${s.profit ? ' &nbsp;|&nbsp; 📈 +' + fmt(s.profit) : ''}</div>
+        <div class="meta">${s.quantity || 1} шт. × ${fmt(s.price)} сум &nbsp;|&nbsp; 👤 ${esc(s.sellerName) || '—'} &nbsp;|&nbsp; 🕐 ${fmtTime(s.date)}${s.profit ? ' &nbsp;|&nbsp; 📈 ' + (s.profit > 0 ? '+' : '') + fmt(s.profit) : ''}</div>
         ${s.comment ? '<div class="comment">💬 ' + esc(s.comment) + '</div>' : ''}
       </div>`;
     }
@@ -937,13 +1131,14 @@ function renderStoreCash() {
   let lapQty = 0;          // всего ноутбуков продано, шт
   for (const s of sales) {
     const total = Number(s.total) || 0;
-    const p = classifyPayment(s.comment, total);
+    const p = paymentOf(s);
+    const one = total < 0 ? 0 : 1;
     cashIn += p.cash; transferIn += p.transfer; creditOut += p.credit; markupTotal += p.markup || 0;
     rows.push({ s, p });
 
     const cat = s.pcategory === 'energy' ? 'drink' : (s.pcategory || 'other');
     if (!byDept[cat]) byDept[cat] = { cash: 0, transfer: 0, credit: 0, count: 0 };
-    byDept[cat].cash += p.cash; byDept[cat].transfer += p.transfer; byDept[cat].credit += p.credit; byDept[cat].count++;
+    byDept[cat].cash += p.cash; byDept[cat].transfer += p.transfer; byDept[cat].credit += p.credit; byDept[cat].count += one;
     if (cat === 'laptop') {
       const q = Number(s.quantity) || 1;
       lapQty += q;
@@ -951,13 +1146,13 @@ function renderStoreCash() {
       if (mk.length === 7) lapMonths[mk] = (lapMonths[mk] || 0) + q;
     }
 
-    if (p.credit > 0) {
+    if (p.credit !== 0) {
       const comp = p.company || 'Кредит';
       if (!byCompany[comp]) byCompany[comp] = { sum: 0, count: 0, markup: 0 };
-      byCompany[comp].sum += p.credit; byCompany[comp].count++; byCompany[comp].markup += p.markup || 0;
+      byCompany[comp].sum += p.credit; byCompany[comp].count += one; byCompany[comp].markup += p.markup || 0;
       const seller = s.sellerName || '—';
       if (!bySeller[seller]) bySeller[seller] = { sum: 0, count: 0, markup: 0 };
-      bySeller[seller].sum += p.credit; bySeller[seller].count++; bySeller[seller].markup += p.markup || 0;
+      bySeller[seller].sum += p.credit; bySeller[seller].count += one; bySeller[seller].markup += p.markup || 0;
     }
   }
   const totalExpenses = expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
@@ -986,7 +1181,7 @@ function renderStoreCash() {
     <div class="report-card"><div class="icon">💸</div><div class="label">Расходы (всего)</div><div class="value" style="color:#f87171;">${fmt(totalExpenses)} сум</div></div>
   </div>
   <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:14px;">
-    ℹ️ Расчёт по комментариям к продажам — приблизительный.
+    ℹ️ Оплата как в программе, возвраты вычтены.
     Сегодня: нал ${fmt(todayCash)} • перевод ${fmt(todayTransfer)} • кредит ${fmt(todayCredit)} • расход ${fmt(todayExpenses)}
   </div>`;
 
@@ -1396,7 +1591,7 @@ function drawSalesChart(byDay, base) {
   });
 }
 
-/* ---------- Продавцы: рейтинг за месяц + бонус 5% от прибыли ---------- */
+/* ---------- Продавцы: рейтинг за месяц + бонус 10% ---------- */
 function shiftSellerMonth(d) {
   sellerMonthOffset = Math.min(0, sellerMonthOffset + d);
   renderStoreSellers();
@@ -1412,9 +1607,10 @@ function renderStoreSellers() {
   const monthName = base.toLocaleString('ru-RU', { month: 'long', year: 'numeric' });
 
   const rows = execToObjects(db,
-    "SELECT sellerName, COUNT(*) cnt, COALESCE(SUM(quantity),0) qty, COALESCE(SUM(total),0) rev, COALESCE(SUM(profit),0) prof " +
+    "SELECT sellerName, SUM(CASE WHEN total < 0 THEN 0 ELSE 1 END) cnt, COALESCE(SUM(quantity),0) qty, COALESCE(SUM(total),0) rev, COALESCE(SUM(profit),0) prof " +
     "FROM sales WHERE type = 'sale' AND date >= ? AND date < ? GROUP BY sellerName ORDER BY " + (isAdmin ? "prof" : "rev") + " DESC", [monthStart, monthEnd]);
 
+  const bonuses = sellerBonuses(db, monthStart, monthEnd);
   const medals = ['🥇', '🥈', '🥉'];
   const key = isAdmin ? 'prof' : 'rev'; // сотрудникам рейтинг по выручке, прибыль скрыта
   const maxVal = Math.max(1, ...rows.map(r => Number(r[key]) || 0));
@@ -1437,14 +1633,14 @@ function renderStoreSellers() {
     <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">👑 ЛУЧШИЙ ПРОДАВЕЦ МЕСЯЦА</div>
     <div style="font-size:26px;font-weight:800;color:#fbbf24;">${esc(best.sellerName) || '—'}</div>
     ${isAdmin
-      ? `<div style="font-size:12px;color:var(--muted);margin-top:4px;">Прибыль ${fmt(best.prof)} сум • бонус 5% = ${fmt((Number(best.prof) || 0) * SELLER_BONUS_PCT / 100)} сум</div>`
+      ? `<div style="font-size:12px;color:var(--muted);margin-top:4px;">Прибыль ${fmt(best.prof)} сум • бонус 10% = ${fmt(bonusOf(bonuses, best.sellerName))} сум</div>`
       : `<div style="font-size:12px;color:var(--muted);margin-top:4px;">${best.cnt} продаж • выручка ${fmt(best.rev)} сум</div>`}
   </div>`;
 
-  html += '<div class="card"><div class="card-head"><span>📊 Рейтинг продавцов</span><span class="badge b-violet">' + (isAdmin ? 'бонус = 5% от прибыли' : 'по выручке за месяц') + '</span></div>';
+  html += '<div class="card"><div class="card-head"><span>📊 Рейтинг продавцов</span><span class="badge b-violet">' + (isAdmin ? 'бонус = 10% с телефонов и ноутбуков' : 'по выручке за месяц') + '</span></div>';
   rows.forEach((r, i) => {
     const val = Number(r[key]) || 0;
-    const bonus = (Number(r.prof) || 0) * SELLER_BONUS_PCT / 100;
+    const bonus = bonusOf(bonuses, r.sellerName);
     const w = Math.round(val / maxVal * 100);
     html += `<div class="row" style="display:block;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -1454,7 +1650,7 @@ function renderStoreSellers() {
       <div style="height:6px;border-radius:3px;background:rgba(255,255,255,0.06);margin-top:6px;">
         <div style="height:6px;border-radius:3px;width:${w}%;background:linear-gradient(90deg,#f59e0b,#8b5cf6);"></div>
       </div>
-      <div class="meta">${r.cnt} продаж • ${Number(r.qty) || 0} шт${isAdmin ? ' • выручка ' + fmt(r.rev) + ' сум &nbsp;|&nbsp; 💰 Бонус 5%: <b style="color:#4ade80">' + fmt(bonus) + ' сум</b>' : ''}</div>
+      <div class="meta">${r.cnt} продаж • ${Number(r.qty) || 0} шт${isAdmin ? ' • выручка ' + fmt(r.rev) + ' сум &nbsp;|&nbsp; 💰 Бонус 10%: <b style="color:#4ade80">' + fmt(bonus) + ' сум</b>' : ''}</div>
     </div>`;
   });
   html += '</div>';
@@ -1471,7 +1667,10 @@ function renderStoreSellers() {
     const payouts = {}; // имя -> {bonus, fund}
     for (const r of rows) {
       const nm = (r.sellerName || '—').trim() || '—';
-      payouts[nm] = { bonus: (Number(r.prof) || 0) * SELLER_BONUS_PCT / 100, fund: 0 };
+      payouts[nm] = { bonus: bonusOf(bonuses, nm), fund: 0 };
+    }
+    for (const [who, sum] of Object.entries(bonuses)) {
+      if (sum && !Object.keys(payouts).some(x => x.toUpperCase() === who)) payouts[who] = { bonus: sum, fund: 0 };
     }
     if (fundTotal > 0) {
       for (const who of ['SHOXRUX', 'SANAT']) {
@@ -1490,7 +1689,7 @@ function renderStoreSellers() {
           <span class="nm">👤 ${esc(nm)}</span>
           <span class="badge b-green">${fmt(Math.round(tot))} сум</span>
         </div>
-        <div class="meta">🏆 бонус 5% от прибыли: ${fmt(Math.round(v.bonus))} сум${v.fund > 0 ? ' &nbsp;|&nbsp; 💻 фонд ноутбуков: ' + fmt(v.fund) + ' сум' : ''}</div>
+        <div class="meta">🏆 бонус 10%: ${fmt(Math.round(v.bonus))} сум${v.fund > 0 ? ' &nbsp;|&nbsp; 💻 фонд ноутбуков: ' + fmt(v.fund) + ' сум' : ''}</div>
       </div>`;
     }
     html += `<div class="row" style="background:rgba(74,222,128,0.08);">
@@ -1501,7 +1700,7 @@ function renderStoreSellers() {
       html += `<div class="meta" style="padding:4px 14px 12px;color:var(--muted);font-size:11px;">💻 Фонд ноутбуков за месяц: ${lapQtyM} шт × 50 000 = ${fmt(fundTotal)} сум (SHOXRUX ${fmt(fundHalf)} + SANAT ${fmt(fundHalf)})</div>`;
     }
     html += '</div>';
-    html += '<div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">ℹ️ Бонус считается автоматически: 5% от прибыли, которую принёс продавец за выбранный месяц. Видно только админу.</div>';
+    html += '<div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">ℹ️ Бонус считается автоматически: 10% от прибыли с телефонов и ноутбуков, только доля наличными и Click, возвраты вычитаются. Видно только админу.</div>';
   }
   document.getElementById('storeContent').innerHTML = html;
 }
@@ -1536,7 +1735,7 @@ function renderLaptopOnlyHome() {
       "SELECT s.* FROM sales s LEFT JOIN products p ON p.id = s.productId WHERE s.type = 'sale' AND p.category = 'laptop' ORDER BY s.date DESC");
     for (const s of sales) {
       const q = Number(s.quantity) || 1;
-      const pay = classifyPayment(s.comment, Number(s.total) || 0);
+      const pay = paymentOf(s);
       cashIn += pay.cash; transferIn += pay.transfer; creditOut += pay.credit;
       saleCount++; soldQty += q;
       const mk = String(s.date || '').slice(0, 7);
@@ -1585,7 +1784,7 @@ function renderLaptopOnlyHome() {
   for (const { store, p } of stockRows) {
     html += `<div class="row">
       <span class="nm">💻 ${esc(p.name)}<div class="meta">🏪 ${esc(store)}${p.ram ? ' • ' + esc(p.ram) : ''}${p.capacity ? ' • ' + esc(p.capacity) : ''}${p.condition === 'used' ? ' • ♻️ Б/У' : ' • ✨ Новый'}</div></span>
-      ${priceBox(p, `<span class="badge b-green">${p.quantity} шт • ${fmt(p.salePrice)} сум</span>`)}
+      ${priceBox(p, `<span class="badge b-green">${p.quantity} шт • ${fmt(p.salePrice)} сум • ${usd(p.salePrice)}</span>`)}
     </div>`;
   }
   html += '</div>';
